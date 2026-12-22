@@ -107,14 +107,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Inicializar CodeQL
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
         with:
           languages: javascript-typescript
           queries: security-extended,security-and-quality
           config-file: .github/codeql/codeql-config.yml
 
       - name: Executar Análise CodeQL
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
 
   # -------------------------------------------------------------
   # JOB 6: SAST Open Source com Horusec
@@ -148,7 +148,7 @@ jobs:
           fi
 
       - name: Upload Horusec SARIF report
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
         if: always()
         with:
           sarif_file: horusec-results.sarif
@@ -193,7 +193,7 @@ jobs:
           fi
 
       - name: Upload do Relatório SARIF do Semgrep
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
         if: always()
         with:
           sarif_file: semgrep.sarif
